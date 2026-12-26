@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo editor prototype</title>
+  <meta name="description" content="A student prototype of a clearer profile photo editor for Handshake. Made-up data only.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg hidden>
+  <defs>
+    <symbol id="i-home" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="m13 7-1.8 4.2L7 13l1.8-4.2z"/></symbol>
+    <symbol id="i-jobs" viewBox="0 0 20 20"><path d="M3 17V3h7v14M10 8h7v9M2 17h16M6 6.5h1M6 10h1M6 13.5h1M13 11.5h1M13 14.5h1"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 20 20"><path d="m2 8 8-4 8 4-8 4zM5 10v4c3 2.5 7 2.5 10 0v-4M18 8v5"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 20 20"><path d="m3 8 7-5 7 5v9H3zM3 9l7 4 7-4"/></symbol>
+    <symbol id="i-events" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 7.5h14"/></symbol>
+    <symbol id="i-people" viewBox="0 0 20 20"><circle cx="7" cy="7" r="3"/><path d="M2 17c0-3 2-5 5-5s5 2 5 5M12 4.3a3 3 0 0 1 0 5.4M14 12.5c2.5.5 4 2 4 4.5"/></symbol>
+    <symbol id="i-employers" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="13" rx="1"/><path d="M8 4V2h4v2M7 14c0-2 1-3 3-3s3 1 3 3"/><circle cx="10" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 20 20"><rect x="4" y="5.5" width="12" height="9"/><path d="M4 2.5h12M4 17.5h12"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 20 20"><path d="M3 14.5c2-2 1.5-4 2-7a5 5 0 0 1 10 0c.5 3 0 5 2 7zM8 17h4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 20 20"><path d="M10 18c-4-5-6-7-6-10a6 6 0 0 1 12 0c0 3-2 5-6 10z"/><circle cx="10" cy="8" r="2"/></symbol>
+    <symbol id="i-school" viewBox="0 0 20 20"><path d="M3 17h14M4 8h12M10 3 4 8M10 3l6 5M5.5 8v9M10 8v9M14.5 8v9"/></symbol>
+    <symbol id="i-link" viewBox="0 0 20 20"><path d="m8 12 4-4M9 6l2-2a3.5 3.5 0 0 1 5 5l-2 2M11 14l-2 2a3.5 3.5 0 0 1-5-5l2-2"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 20 20"><path d="m4 16 1-4 9-9 3 3-9 9zM12 5l3 3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 20 20"><path d="M4 10h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5L16 7.5M16 3v4.5h-4.5"/></symbol>
+    <symbol id="i-move" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16M7.5 4.5 10 2l2.5 2.5M7.5 15.5 10 18l2.5-2.5M4.5 7.5 2 10l2.5 2.5M15.5 7.5 18 10l-2.5 2.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7" cy="8" r="1.5"/><path d="m3 15 5-4 3 2 3-3 3.5 3"/></symbol>
+    <symbol id="i-person" viewBox="0 0 20 20"><circle cx="10" cy="7.5" r="3.5"/><path d="M3 18c.5-4 3-6 7-6s6.5 2 7 6"/></symbol>
+    <symbol id="i-zoomin" viewBox="0 0 20 20"><circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 4 4M9 6.5v5M6.5 9h5"/></symbol>
+    <symbol id="i-zoomout" viewBox="0 0 20 20"><circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 4 4M6.5 9h5"/></symbol>
+  </defs>
+</svg>
+
+<nav class="side" aria-label="Main">
+  <span class="mark" aria-hidden="true"></span>
+  <ul>
+    <li><a href="#"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><a href="#"><svg><use href="#i-jobs"/></svg>Jobs <b class="count">3</b></a></li>
+    <li><a href="#"><svg><use href="#i-cap"/></svg>Career center</a></li>
+  </ul>
+  <ul>
+    <li><a href="#"><svg><use href="#i-inbox"/></svg>Inbox <b class="count">2</b></a></li>
+    <li><a href="#"><svg><use href="#i-events"/></svg>Events</a></li>
+    <li><a href="#"><svg><use href="#i-people"/></svg>People</a></li>
+    <li><a href="#"><svg><use href="#i-employers"/></svg>Employers</a></li>
+    <li><a href="#"><svg><use href="#i-feed"/></svg>Feed</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <header class="top">
+    <strong>Profile</strong>
+    <svg class="bell"><use href="#i-bell"/></svg>
+    <span class="avatar" data-saved data-size="26"></span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <button class="avatar-button" id="open" aria-label="Edit profile photo">
+        <span class="avatar" data-saved data-size="72"></span>
+        <span class="edit-badge"><svg><use href="#i-pencil"/></svg></span>
+      </button>
+      <div><h1>Maya Ellison</h1><p><b>48</b> followers · <b>61</b> following</p></div>
+    </section>
+    <section class="facts">
+      <p><svg><use href="#i-school"/></svg>Northfield State · Computer Science BS</p>
+      <p><svg><use href="#i-pin"/></svg>Northfield, OH</p>
+    </section>
+    <section class="links">
+      <h2 class="small">Links</h2><p class="muted">Help employers get to know you</p>
+      <p><svg><use href="#i-link"/></svg><a href="#">Portfolio</a></p>
+    </section>
+    <div class="pair"><button class="btn" data-inert>Share</button><button class="btn" data-inert>Edit</button></div>
+    <div class="tabs"><a href="#" aria-current="page">Overview</a><a href="#">Posts <i>2</i></a><a href="#">Profile viewers</a></div>
+    <section class="block"><h2>Looking for</h2>
+      <p class="chips purple"><span>Internship</span><span>Software Engineer + 2 more</span><span>Columbus, OH + 1 more</span></p></section>
+    <section class="block"><h2>About</h2>
+      <p>Junior who likes building small tools people use every day. Currently leading the web team for our campus food pantry.</p></section>
+    <section class="block"><h2>Skills</h2>
+      <p class="chips"><span>TypeScript</span><span>React</span><span>Python</span><span>SQL</span><span>Figma</span></p></section>
+  </main>
+</div>
+
+<aside class="proto" aria-label="Prototype controls">
+  <span><b>Prototype.</b> Made-up data. Not an official Handshake page.</span>
+  <span class="proto-actions">
+    <button data-mode="before">See today’s editor</button>
+    <button data-mode="after" class="on">Try the new editor</button>
+  </span>
+</aside>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <div class="head"><h2 id="editor-title">Edit photo</h2>
+    <button class="icon" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+
+  <div class="body">
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <div class="empty" id="empty">
+      <svg><use href="#i-image"/></svg>
+      <h3>Add a photo</h3>
+      <p>Drag and drop an image, or choose one</p>
+      <div class="row"><button class="btn" id="choose">Choose photo</button><button class="btn" id="sample">Use sample photo</button></div>
+      <p class="muted">JPG, PNG or WebP, up to 20MB. It stays in your browser.</p>
+    </div>
+
+    <div class="loading" id="loading" role="status">Loading photo…</div>
+
+    <div class="edit" id="edit">
+      <div class="stage" id="stage" tabindex="0" role="group" aria-label="Photo position. Drag, or use the arrow keys, to choose what shows in the circle.">
+        <img id="photo" alt="" draggable="false">
+        <div class="ring"></div>
+        <span class="hint" id="hint"><svg><use href="#i-move"/></svg>Drag to reposition</span>
+      </div>
+
+      <div class="before-only">
+        <div class="row"><button class="square" data-step="-0.15" aria-label="Zoom out"><svg><use href="#i-zoomout"/></svg></button>
+        <button class="square" data-step="0.15" aria-label="Zoom in"><svg><use href="#i-zoomin"/></svg></button></div>
+        <p class="muted">Max file: 20MB</p>
+      </div>
+
+      <div class="after-only">
+        <div class="controls">
+          <button class="icon" data-step="-0.2" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+          <input type="range" id="zoom" min="1" max="4" step="0.01" aria-label="Zoom">
+          <button class="icon" data-step="0.2" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+          <button class="btn quiet" id="rotate"><svg><use href="#i-rotate"/></svg>Rotate</button>
+          <button class="btn quiet" id="reset">Reset</button>
+        </div>
+        <p class="warn" id="blurry" role="status" hidden>This close, your photo may look blurry. Zoom out or use a larger one.</p>
+        <h3 class="small">What others see</h3>
+        <div class="previews">
+          <figure><span class="avatar" data-draft data-size="72"></span><figcaption><b>Maya Ellison</b>Your profile</figcaption></figure>
+          <figure><span class="avatar" data-draft data-size="40"></span><figcaption><b>Maya Ellison</b>Recruiter’s inbox</figcaption></figure>
+          <figure><span class="avatar" data-draft data-size="26"></span><figcaption><b>Maya Ellison</b>Feed comment</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <button class="btn danger" id="remove">Remove</button>
+    <span></span>
+    <button class="btn" id="replace">Replace photo</button>
+    <button class="btn primary" id="save">Save</button>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
